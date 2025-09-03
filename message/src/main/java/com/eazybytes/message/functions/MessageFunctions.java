@@ -1,0 +1,38 @@
+package com.eazybytes.message.functions;
+
+import java.util.function.Function;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import com.eazybytes.message.dto.AccountsMsgDto;
+
+@Configuration
+public class MessageFunctions {
+
+	private final static Logger logger = LoggerFactory.getLogger(MessageFunctions.class);
+
+	@Bean
+	Function<AccountsMsgDto, AccountsMsgDto> email() {
+		return accountsMsgDto -> {
+
+			logger.info("Sending E-MAIL with the details :" + accountsMsgDto.toString());
+
+			return accountsMsgDto;
+
+		};
+	}
+	
+	@Bean
+	Function<AccountsMsgDto, Long> sms() {
+		return accountsMsgDto -> {
+
+			logger.info("Sending SMS with the details :" + accountsMsgDto.toString());
+
+			return accountsMsgDto.accountNumber();
+
+		};
+	}
+}
